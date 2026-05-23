@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FileForge | Conversor de Arquivos</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <nav class="topbar" aria-label="Navegação principal">
+        <a class="brand" href="#" aria-label="FileForge">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" role="img">
+              <path d="M6 3h8l4 4v14H6z" />
+              <path d="M14 3v5h5" />
+              <path d="M9 14h6M9 17h4" />
+            </svg>
+          </span>
+          <span>FileForge</span>
+        </a>
+        <span class="status-pill">MVP local</span>
+      </nav>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Conversão no navegador</p>
+          <h1>Transforme arquivos em segundos.</h1>
+          <p>
+            Faça upload, escolha uma conversão e baixe o resultado em uma
+            experiência rápida, limpa e pronta para evoluir.
+          </p>
+        </div>
+
+        <section class="converter-panel" aria-labelledby="converter-title">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Forge Station</p>
+              <h2 id="converter-title">Converter arquivo</h2>
+            </div>
+            <span class="live-dot" aria-hidden="true"></span>
+          </div>
+
+          <label class="conversion-field" for="conversion">
+            <span>Tipo de conversão</span>
+            <select id="conversion" name="conversion">
+              <option value="jpg-to-pdf">JPG para PDF</option>
+              <option value="png-to-jpg">PNG para JPG</option>
+              <option value="webp-to-png" disabled>WEBP para PNG em breve</option>
+              <option value="mp4-to-gif" disabled>MP4 para GIF em breve</option>
+            </select>
+          </label>
+
+          <div class="upload-zone" id="dropZone">
+            <input
+              id="fileInput"
+              type="file"
+              accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+            />
+            <div class="upload-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 16V4" />
+                <path d="m7 9 5-5 5 5" />
+                <path d="M20 16.5V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2.5" />
+              </svg>
+            </div>
+            <h3>Arraste um arquivo aqui</h3>
+            <p>ou selecione no seu computador</p>
+            <button class="ghost-button" type="button" id="pickFileButton">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+              Escolher arquivo
+            </button>
+          </div>
+
+          <div class="file-card hidden" id="fileCard" aria-live="polite">
+            <div class="preview-frame" id="previewFrame">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 5a2 2 0 0 1 2-2h8l6 6v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" />
+                <path d="M14 3v6h6" />
+              </svg>
+            </div>
+            <div class="file-meta">
+              <strong id="fileName">arquivo.jpg</strong>
+              <span id="fileSize">0 KB</span>
+            </div>
+            <button class="icon-button" type="button" id="clearFileButton" aria-label="Remover arquivo">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M18 6 6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="progress hidden" id="progress">
+            <span></span>
+          </div>
+
+          <div class="message hidden" id="message" role="status"></div>
+
+          <div class="actions">
+            <button class="primary-button" type="button" id="convertButton" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M16 3h5v5" />
+                <path d="M4 20 21 3" />
+                <path d="M21 16v5h-5" />
+                <path d="M15 15 21 21" />
+                <path d="M4 4l5 5" />
+              </svg>
+              Converter agora
+            </button>
+            <a class="download-button hidden" id="downloadButton" href="#" download>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v12" />
+                <path d="m7 10 5 5 5-5" />
+                <path d="M5 21h14" />
+              </svg>
+              Baixar arquivo
+            </a>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
